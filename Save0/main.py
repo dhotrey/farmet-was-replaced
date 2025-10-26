@@ -2,7 +2,7 @@ from heywood import make_hay_and_wood
 from Carrots import make_carrots
 from Pumpkin import make_pumpkin 
 
-target_qty = 1000
+target_qty = 4000
 target_hay = target_qty * 4
 target_wood = target_qty * 4
 target_carrots = target_qty * 2

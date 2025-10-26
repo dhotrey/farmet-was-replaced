@@ -5,20 +5,20 @@ from __builtins__ import Grounds, Entities, North, East, Items
 
 
 def make_carrots(count):
-    reset_field(Grounds.Soil)
-    can_plant = True
-    while num_items(Items.Carrot) < count:
-        for i in range(get_world_size()):
-            if can_harvest():
-                harvest()
-                can_plant = plant(Entities.Carrot)
-                if not can_plant:
-                    break
-            else:
-                can_plant = plant(Entities.Carrot)
-                if not can_plant:
-                    break
-            move(East)
-        if not can_plant:
-            break
-        move(North)
+	reset_field(Grounds.Soil)
+	can_plant = True
+	while num_items(Items.Carrot) < count:
+		for i in range(get_world_size()):
+			if can_harvest():
+				harvest()
+				can_plant = plant(Entities.Carrot)
+				if not can_plant:
+					break
+			else:
+				can_plant = plant(Entities.Carrot)
+				if not can_plant:
+					break
+			move(East)
+		if not can_plant:
+			break
+		move(North)
