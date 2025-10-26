@@ -13,22 +13,22 @@ from __builtins__ import Grounds,  North, East, West , South
 
 def get_coords():
 	return get_pos_x(),get_pos_y()
-    
+	
 def move_to_coordinate(target_x,target_y):
-    curr_x,curr_y = get_coords()
-    delta_x = target_x - curr_x
-    delta_y = target_y - curr_y
-    
-    for _ in range(abs(delta_x)):
-        if delta_x > 0:
-            move(East)
-        else:
-            move(West)
-    for _ in range(abs(delta_y)):
-        if delta_y> 0:
-            move(North)
-        else:
-            move(South)
+	curr_x,curr_y = get_coords()
+	delta_x = target_x - curr_x
+	delta_y = target_y - curr_y
+	
+	for _ in range(abs(delta_x)):
+		if delta_x > 0:
+			move(East)
+		else:
+			move(West)
+	for _ in range(abs(delta_y)):
+		if delta_y> 0:
+			move(North)
+		else:
+			move(South)
 
 def reset_tile(reset_type):
 	if can_harvest():

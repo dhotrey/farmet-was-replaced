@@ -1,51 +1,57 @@
-from utils import reset_field
+from utils import reset_field, move_to_coordinate
 from __builtins__ import (
-	plant,
-	can_harvest,
-	get_world_size,
-	get_water,
-	get_ground_type,
-	harvest,
-	till,
-	move,
-	get_pos_x,
-	get_pos_y,
-	use_item,
+    plant,
+    can_harvest,
+    get_world_size,
+    move,
+    get_pos_x,
+    get_pos_y,
+    harvest,
 )
-from __builtins__ import Grounds, Entities, North, East, Items
+from __builtins__ import Grounds, Entities, North, East
 
 
 def is_even(n):
-	return n % 2 == 0
+    return n % 2 == 0
 
 
 def get_coords():
-	return get_pos_x(), get_pos_y()
+    return get_pos_x(), get_pos_y()
 
 
-def make_pumpkin(quantity):
-	reset_field(Grounds.Soil)
-	all_tiles = get_world_size() ** 2
-	can_plant = True
-	for j in range(quantity):
-		for i in range(get_world_size()):
-			if get_water() < 0.5:
-				# use_item(Items.Water)
-				pass
-			if not can_harvest():
-				can_plant = plant(Entities.Pumpkin)
-				if not can_plant:
-					break
-				all_tiles = get_world_size() ** 2
-			else:
-				all_tiles -= 1
-			if get_ground_type() == Grounds.Grassland:
-				harvest()
-				till()
-			move(East)
-		if not can_plant:
-			break
-		move(North)
-		if all_tiles <= 0:
-			use_item(Items.Fertilizer)
-			harvest()
+def make_pumpkin(qty):
+    reset_field(Grounds.Soil)
+    healthy_pumpkins = []
+    unhealthy_pumpkins = []
+    world_size = get_world_size()
+    # phase 1: plant all pumpkins
+    for i in range(world_size):
+        for j in range(world_size):
+            plant(Entities.Pumpkin)
+            move(East)
+        move(North)
+
+    # phase 2: Scanning
+    move_to_coordinate(0, 0)
+    for i in range(world_size):
+        for j in range(world_size):
+            if can_harvest():
+                healthy_pumpkins.append((i, j))
+            else:
+                unhealthy_pumpkins.append((i, j))
+                plant(Entities.Pumpkin)
+            move(East)
+        move(North)
+
+    # phase 3: re-planting and harvesting
+    while len(unhealthy_pumpkins) != 0:
+        y, x = unhealthy_pumpkins.pop(0)
+        move_to_coordinate(x, y)
+        if not can_harvest():
+            plant(Entities.Pumpkin)
+            unhealthy_pumpkins.append((y, x))
+
+    for i in range(2):
+        print("fin execution")
+    harvest()
+    move_to_coordinate(0, 0)
