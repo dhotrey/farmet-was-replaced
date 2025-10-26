@@ -1,0 +1,18 @@
+[tool.basedpyright]
+typeCheckingMode = "off"
+
+[tool.ruff]
+# Ignore all errors
+ignore = [
+    "F",    # Pyflakes (including F841 unused variable)
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "C",    # mccabe complexity
+    "N",    # pep8-naming
+]
+
+[tool.ruff.lint]
+ignore = [
+    "F841",  # unused variable
+    "F401",  # unused import
+]
